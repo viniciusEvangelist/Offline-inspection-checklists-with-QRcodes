@@ -149,7 +149,7 @@ M0 starts on two setup branches: `chore/setup-backend` and `chore/setup-frontend
 | Name | GitHub |
 |---|---|
 | Vinicius Evangelista Borges Pinto | [viniciusEvangelist](https://github.com/viniciusEvangelist) |
-<!-- Add the second team member here. -->
+| Geovanna De Paula Medeiros | [gimedeiross](https://github.com/gimedeiross) |
 
 ## Background
 

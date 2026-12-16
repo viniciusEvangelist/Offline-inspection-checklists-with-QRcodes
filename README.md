@@ -1,1 +1,44 @@
-# Offline-inspection-checklists-with-QRcodes
+# Offline Inspection Checklists – `docs` branch
+
+This branch holds only the project documentation, built with [MkDocs](https://www.mkdocs.org/) and the [Material theme](https://squidfunk.github.io/mkdocs-material/). The code lives in `main` and `develop`.
+
+Published site: <https://viniciusevangelist.github.io/Offline-inspection-checklists-with-QRcodes/>
+
+## Running locally
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+mkdocs serve
+```
+
+Open <http://127.0.0.1:8000>. The page reloads on every save.
+
+## Writing documentation
+
+1. Open or pick an issue.
+2. Branch off `docs`:
+
+   ```bash
+   git fetch
+   git switch --no-track -c doc/issue-7-product-vision origin/docs
+   ```
+
+   Use the `doc/` prefix. Git cannot have a branch named `docs` and branches under `docs/` at the same time.
+
+3. Edit the Markdown files in `docs/`. A new page also needs a line in the `nav` section of `mkdocs.yml`.
+4. Run `mkdocs build --strict` before opening the pull request. CI runs the same check.
+5. Open a pull request into `docs` with `Closes #7` in the description. The other team member reviews it.
+
+## Publishing
+
+Every push to `docs`, merged pull requests included, runs `.github/workflows/docs.yml`. It builds the site in strict mode and publishes it to the `gh-pages` branch. Pull requests only run the build.
+
+One-time setup, after the first push to `docs` has created `gh-pages`:
+
+1. Open **Settings → Pages**.
+2. Under **Source**, choose **Deploy from a branch**.
+3. Under **Branch**, choose `gh-pages` and `/ (root)`, then click **Save**.
+
+Never edit `gh-pages` by hand, because every deploy overwrites it.

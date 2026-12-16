@@ -2,7 +2,9 @@
 
 An offline-first app for equipment inspections. Stick a QR code on each machine, fill in its checklist on your phone with no signal, and let it sync when the connection comes back.
 
-> **Status:** early development, milestone M0. Nothing runs yet. This README describes what is being built.
+> **Status:** documentation phase, milestone M0. There is no code yet. This README describes what is being built.
+>
+> **Documentation:** <https://viniciusevangelist.github.io/Offline-inspection-checklists-with-QRcodes/>, published from the [`docs`](https://github.com/viniciusEvangelist/Offline-inspection-checklists-with-QRcodes/tree/docs) branch.
 
 ## The problem
 
@@ -85,22 +87,23 @@ sequenceDiagram
 .
 ├── backend/            # FastAPI app, migrations and tests
 ├── frontend/           # React PWA: /admin for managers, /field for technicians
-├── docs/
-│   └── adr/            # architecture decision records
 ├── docker-compose.yml
 └── .github/workflows/  # CI
 ```
+
+The documentation, including the architecture decision records, lives on the `docs` branch.
 
 ## Roadmap
 
 ### MVP
 
-- [ ] **M0 – Foundations:** repository structure, Docker Compose, CI, Figma wireframes, first ADRs
-- [ ] **M1 – Equipment and QR labels:** authentication, equipment registry, printable QR labels (PDF)
-- [ ] **M2 – Checklist templates:** template editor, versioning, server-side validation of answers
-- [ ] **M3 – Offline field app:** installable PWA, offline data package, QR scanner, outbox, sync, photos
-- [ ] **M4 – Results:** inspection list with filters, PDF report, highlighted non-conformities
-- [ ] **M5 – Release:** deployment, demo company with sample data, offline end-to-end test, screenshots
+- [ ] **M0 – Documentation:** product vision, requirements with acceptance criteria, architecture, Figma prototype, first ADRs, documentation site published
+- [ ] **M1 – Foundations:** repository structure, Docker Compose, CI
+- [ ] **M2 – Equipment and QR labels:** authentication, equipment registry, printable QR labels (PDF)
+- [ ] **M3 – Checklist templates:** template editor, versioning, server-side validation of answers
+- [ ] **M4 – Offline field app:** installable PWA, offline data package, QR scanner, outbox, sync, photos
+- [ ] **M5 – Results:** inspection list with filters, PDF report, highlighted non-conformities
+- [ ] **M6 – Release:** deployment, demo company with sample data, offline end-to-end test, screenshots
 
 ### After the MVP
 
@@ -114,7 +117,7 @@ sequenceDiagram
 
 ## Getting started
 
-Not runnable yet. Milestone M0 adds a Docker Compose setup, and its instructions will live here.
+Not runnable yet. Milestone M1 adds a Docker Compose setup, and its instructions will live here.
 
 ## Workflow
 
@@ -122,26 +125,27 @@ Not runnable yet. Milestone M0 adds a Docker Compose setup, and its instructions
 
 | Branch | Purpose |
 |---|---|
-| `main` | Stable. Receives `develop` at the end of each milestone, tagged `v0.N`. |
-| `develop` | Integration. Every pull request targets it. |
-| `<type>/issue-<N>-<slug>` | Short-lived work branch off `develop`, for example `feat/issue-12-qr-labels`. |
+| `main` | Stable code. Receives `develop` at the end of each milestone, tagged `v0.N`. |
+| `develop` | Code integration. Every code pull request targets it. |
+| `docs` | Documentation site (MkDocs). Every documentation pull request targets it. It never merges into the code branches. |
+| `gh-pages` | The published site, generated from `docs` by CI. Never edit it by hand. |
+| `<type>/issue-<N>-<slug>` | Short-lived work branch, for example `feat/issue-12-qr-labels` off `develop` or `doc/issue-3-product-vision` off `docs`. |
 
-Types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
-
-M0 starts on two setup branches: `chore/setup-backend` and `chore/setup-frontend`.
+Types: `feat`, `fix`, `test`, `refactor`, `chore` for code, and `doc` for documentation. Git cannot have a branch named `docs` and branches under `docs/` at the same time, so documentation branches use `doc/`.
 
 ### Day to day
 
 1. Every task is an issue.
-2. Branch off `develop`:
+2. Branch off `develop` for code or `docs` for documentation:
 
    ```bash
    git fetch
    git switch --no-track -c feat/issue-12-qr-labels origin/develop
+   git switch --no-track -c doc/issue-3-product-vision origin/docs
    ```
 
 3. Write commits with [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(field): queue inspections in IndexedDB`.
-4. Open a pull request into `develop` with `Closes #12` in the description.
+4. Open a pull request into `develop` (code) or `docs` (documentation) with `Closes #12` in the description.
 5. The other team member reviews it, and CI must pass before merging.
 
 ## Team
@@ -149,7 +153,7 @@ M0 starts on two setup branches: `chore/setup-backend` and `chore/setup-frontend
 | Name | GitHub |
 |---|---|
 | Vinicius Evangelista Borges Pinto | [viniciusEvangelist](https://github.com/viniciusEvangelist) |
-<!-- Add the second team member here. -->
+| Geovanna De Paula Medeiros | [gimedeiross](https://github.com/gimedeiross) |
 
 ## Background
 

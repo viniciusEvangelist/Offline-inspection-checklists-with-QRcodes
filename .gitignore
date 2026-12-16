@@ -221,3 +221,47 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------
+# Project rules (frontend, tests, environment, editors)
+# ---------------------------------------------------------------
+
+# The Python rules above ignore every folder named lib/, which would
+# hide frontend code such as frontend/src/lib/. Bring it back.
+!frontend/**/lib/
+
+# Node, Vite and React
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vite/
+*.tsbuildinfo
+*.local
+# vite-plugin-pwa output in development mode
+dev-dist/
+
+# Test reports (Vitest coverage, Playwright)
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+
+# Environment files: commit only the example
+.env.*
+!.env.example
+
+# Local Docker Compose overrides
+docker-compose.override.yml
+
+# Editors and operating systems
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

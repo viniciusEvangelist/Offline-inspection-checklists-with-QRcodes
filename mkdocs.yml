@@ -39,6 +39,44 @@ theme:
         icon: material/brightness-4
         name: Switch to light mode
 
+plugins:
+  # One search index covers both languages.
+  - search:
+      lang:
+        - en
+        - pt
+  # Each page has a Portuguese twin next to it: vision.md and vision.pt-BR.md.
+  # A page with no twin falls back to English. The header gets a language switcher.
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+        - locale: pt-BR
+          name: Português
+          site_name: Checklists de Inspeção Offline
+          site_description: Documentação de um app offline-first para inspeção de equipamentos com QR codes.
+          nav_translations:
+            Home: Início
+            Product vision: Visão do produto
+            Requirements: Requisitos
+            Architecture: Arquitetura
+            Prototype: Protótipo
+            Decisions: Decisões
+            "0001 – Record architecture decisions": "0001 – Registrar decisões de arquitetura"
+            ADR template: Modelo de ADR
+            Planning: Planejamento
+            Roadmap: Roadmap
+            Meeting notes: Atas de reunião
+          theme:
+            palette:
+              - toggle:
+                  name: Mudar para o modo escuro
+              - toggle:
+                  name: Mudar para o modo claro
+
 markdown_extensions:
   - admonition
   - attr_list

@@ -22,3 +22,4 @@ An offline-first app for equipment inspections. Stick a QR code on each machine,
 | Version | Date | Description | Author |
 |---|---|---|---|
 | 0.1 | 2026-12-16 | Documentation structure | Vinicius Evangelista |
+| 0.2 | 2026-12-20 | Portuguese version of the site | Vinicius Evangelista |

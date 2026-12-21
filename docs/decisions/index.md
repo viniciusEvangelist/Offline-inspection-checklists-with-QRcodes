@@ -6,4 +6,4 @@ Each important decision gets a short architecture decision record (ADR) with its
 |---|---|---|
 | [0001](0001-record-architecture-decisions.md) | Record architecture decisions | Proposed |
 
-To add a record, copy the [template](template.md), name the file with the next number, and add a row to this table and a line to `mkdocs.yml`.
+To add a record, copy the [template](template.md) and name the file with the next number. Do the same with the Portuguese version (`.pt-BR.md`). Then add a row to this table in both languages, a line to the `nav` section of `mkdocs.yml` and the Portuguese title to `nav_translations`.

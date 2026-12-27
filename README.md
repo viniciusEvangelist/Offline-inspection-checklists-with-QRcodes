@@ -17,6 +17,8 @@ Open <http://127.0.0.1:8000>. The page reloads on every save.
 
 ## Writing documentation
 
+The [contributing guide](https://github.com/viniciusEvangelist/Offline-inspection-checklists-with-QRcodes/blob/main/CONTRIBUTING.md) has the commit format, the review rules and the Definition of Done. The steps below are specific to this branch.
+
 1. Open or pick an issue.
 2. Branch off `docs`:
 
@@ -32,7 +34,8 @@ Open <http://127.0.0.1:8000>. The page reloads on every save.
    The site is in English and Portuguese. Each page has a Portuguese twin next to it, such as `vision.md` and `vision.pt-BR.md`, so update both in the same pull request. A new page also needs its Portuguese title in `nav_translations`, in `mkdocs.yml`. A page with no Portuguese twin shows the English text.
 
 4. Run `mkdocs build --strict` before opening the pull request. CI runs the same check.
-5. Open a pull request into `docs` with `Closes #7` in the description. The other team member reviews it.
+5. Open a pull request into `docs` with `Refs #7` in the description. The other team member reviews it.
+6. After merging, close the issue by hand. `Closes #7` only works in pull requests into `main`.
 
 ## Publishing
 

@@ -2,6 +2,38 @@
 
 <!-- Uma seção por reunião, da mais recente para a mais antiga: data, quem participou, o que foi discutido e decidido e as tarefas, cada uma com um responsável. Seja breve. -->
 
+## Acordo de trabalho
+
+Registrado em 2026-12-26 ([#12](https://github.com/viniciusEvangelist/Offline-inspection-checklists-with-QRcodes/issues/12)). Vale até a dupla combinar uma mudança.
+
+**Quem faz o quê no M0**
+
+| Issue | Entrega | Responsável |
+| --- | --- | --- |
+| [#8](https://github.com/viniciusEvangelist/Offline-inspection-checklists-with-QRcodes/issues/8) | Visão do produto | Vinicius |
+| [#9](https://github.com/viniciusEvangelist/Offline-inspection-checklists-with-QRcodes/issues/9) | Requisitos | Geovanna |
+| [#10](https://github.com/viniciusEvangelist/Offline-inspection-checklists-with-QRcodes/issues/10) | Arquitetura e primeiros ADRs | Vinicius |
+| [#11](https://github.com/viniciusEvangelist/Offline-inspection-checklists-with-QRcodes/issues/11) | Protótipo no Figma | Geovanna |
+
+Depois do M0, os papéis ficam flexíveis: a divisão do trabalho é feita no início de cada marco.
+
+**Como trabalhamos**
+
+- **Reuniões:** a cada duas semanas, pelo Google Meet, com no máximo 1 hora. Vinicius escreve as atas.
+- **Comunicação:** WhatsApp, com resposta em até 24 horas. As decisões ficam registradas na issue relacionada.
+- **Revisões:** a outra pessoa da dupla revisa cada pull request em até 48 horas.
+- **Discordâncias:** se não houver acordo no pull request, a decisão fica para a próxima reunião. Escolhas técnicas viram um [ADR](../decisions/index.md).
+- **Licença:** MIT.
+
+**Definition of Done (definição de pronto)**
+
+Uma issue só é fechada quando:
+
+- os critérios de aceitação dela foram atendidos;
+- o pull request foi revisado pela outra pessoa da dupla e a CI está passando;
+- a documentação está atualizada em inglês e português;
+- no caso de código, há testes cobrindo a mudança.
+
 ## 2026-12-22
 
 **Participantes:** Vinicius Evangelista e Geovanna Medeiros

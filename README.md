@@ -119,34 +119,9 @@ The documentation, including the architecture decision records, lives on the `do
 
 Not runnable yet. Milestone M1 adds a Docker Compose setup, and its instructions will live here.
 
-## Workflow
+## Contributing
 
-### Branches
-
-| Branch | Purpose |
-|---|---|
-| `main` | Stable code. Receives `develop` at the end of each milestone, tagged `v0.N`. |
-| `develop` | Code integration. Every code pull request targets it. |
-| `docs` | Documentation site (MkDocs). Every documentation pull request targets it. It never merges into the code branches. |
-| `gh-pages` | The published site, generated from `docs` by CI. Never edit it by hand. |
-| `<type>/issue-<N>-<slug>` | Short-lived work branch, for example `feat/issue-12-qr-labels` off `develop` or `doc/issue-3-product-vision` off `docs`. |
-
-Types: `feat`, `fix`, `test`, `refactor`, `chore` for code, and `doc` for documentation. Git cannot have a branch named `docs` and branches under `docs/` at the same time, so documentation branches use `doc/`.
-
-### Day to day
-
-1. Every task is an issue.
-2. Branch off `develop` for code or `docs` for documentation:
-
-   ```bash
-   git fetch
-   git switch --no-track -c feat/issue-12-qr-labels origin/develop
-   git switch --no-track -c doc/issue-3-product-vision origin/docs
-   ```
-
-3. Write commits with [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(field): queue inspections in IndexedDB`.
-4. Open a pull request into `develop` (code) or `docs` (documentation) with `Closes #12` in the description.
-5. The other team member reviews it, and CI must pass before merging.
+Code goes into `develop` and documentation into `docs`, always through a pull request that the other team member reviews. [CONTRIBUTING.md](CONTRIBUTING.md) has the branches, the commit format, the review rules and the Definition of Done.
 
 ## Team
 
